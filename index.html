@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>This Shouldn't Have Happened</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 50% 30%, rgba(115, 38, 52, 0.18), transparent 35%),
+                radial-gradient(circle at 20% 80%, rgba(80, 30, 40, 0.12), transparent 30%),
+                #09090b;
+            color: #eee;
+            font-family: "Inter", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.14;
+            background: #8f3348;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .glow.one {
+            top: -180px;
+            left: -150px;
+        }
+
+        .glow.two {
+            right: -180px;
+            bottom: -150px;
+            animation-delay: -5s;
+            background: #6c2739;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(30px, -25px);
+            }
+        }
+
+        /* Floating particles */
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255,255,255,0.45);
+            border-radius: 50%;
+            animation: drift linear infinite;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            80% {
+                opacity: 0.4;
+            }
+
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        /* First page */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            width: min(760px, 100%);
+            min-height: 560px;
+            padding: 70px 55px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,0.045),
+                    rgba(255,255,255,0.015)
+                );
+
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 28px;
+
+            box-shadow:
+                0 30px 100px rgba(0,0,0,0.55),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+
+            backdrop-filter: blur(20px);
+
+            animation: cardAppear 1.5s ease forwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Heart */
+
+        .heart {
+            width: 62px;
+            height: 62px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border: 1px solid rgba(177, 68, 91, 0.35);
+            border-radius: 50%;
+
+            color: #b94d68;
+            font-size: 23px;
+
+            margin-bottom: 35px;
+
+            box-shadow:
+                0 0 35px rgba(150, 45, 68, 0.12);
+
+            animation: heartbeat 2.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            8% {
+                transform: scale(1.08);
+            }
+
+            16% {
+                transform: scale(1);
+            }
+        }
+
+        /* Heading */
+
+        h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(48px, 9vw, 82px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -2px;
+
+            color: #f4eeee;
+
+            margin-bottom: 34px;
+        }
+
+        .line {
+            width: 55px;
+            height: 1px;
+
+            background: rgba(185, 77, 104, 0.7);
+
+            margin-bottom: 35px;
+        }
+
+        /* First message */
+
+        .message {
+            max-width: 600px;
+
+            color: rgba(255,255,255,0.68);
+
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(22px, 4vw, 29px);
+            line-height: 1.55;
+            font-weight: 400;
+        }
+
+        .message span {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Continue button */
+
+        .continue {
+            margin-top: 50px;
+
+            padding: 13px 25px;
+
+            background: transparent;
+
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50px;
+
+            color: rgba(255,255,255,0.48);
+
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .continue:hover {
+            border-color: rgba(185,77,104,0.5);
+            color: #d98598;
+
+            box-shadow:
+                0 0 25px rgba(185,77,104,0.1);
+        }
+
+        /* Second page */
+
+        .second-page {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 25px;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        .second-text {
+            max-width: 800px;
+
+            text-align: center;
+
+            font-family: "Cormorant Garamond", serif;
+
+            font-size: clamp(40px, 7vw, 68px);
+
+            font-weight: 400;
+
+            line-height: 1.15;
+
+            letter-spacing: -1px;
+
+            color: rgba(255,255,255,0.88);
+
+            opacity: 0;
+            transform: translateY(35px);
+
+            transition:
+                opacity 1.2s ease,
+                transform 1.2s ease;
+        }
+
+        .second-text.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+
+            .hero {
+                padding: 18px;
+            }
+
+            .card {
+                min-height: 620px;
+                padding: 55px 25px;
+                border-radius: 22px;
+            }
+
+            .heart {
+                margin-bottom: 30px;
+            }
+
+            h1 {
+                font-size: 57px;
+            }
+
+            .message {
+                font-size: 22px;
+            }
+
+            .continue {
+                margin-top: 40px;
+            }
+
+            .second-text {
+                font-size: 42px;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background -->
+
+    <div class="background">
+
+        <div class="glow one"></div>
+        <div class="glow two"></div>
+
+        <div class="particle" style="left:8%; animation-duration:13s; animation-delay:-4s;"></div>
+        <div class="particle" style="left:17%; animation-duration:18s; animation-delay:-10s;"></div>
+        <div class="particle" style="left:29%; animation-duration:15s; animation-delay:-7s;"></div>
+        <div class="particle" style="left:43%; animation-duration:20s; animation-delay:-15s;"></div>
+        <div class="particle" style="left:57%; animation-duration:14s; animation-delay:-3s;"></div>
+        <div class="particle" style="left:69%; animation-duration:19s; animation-delay:-12s;"></div>
+        <div class="particle" style="left:81%; animation-duration:16s; animation-delay:-8s;"></div>
+        <div class="particle" style="left:92%; animation-duration:22s; animation-delay:-17s;"></div>
+
+    </div>
+
+
+    <!-- FIRST PAGE -->
+
+    <section class="hero">
+
+        <div class="card">
+
+            <div class="heart">
+                ♡
+            </div>
+
+            <h1>
+                This shouldn't<br>
+                have happened.
+            </h1>
+
+            <div class="line"></div>
+
+            <div class="message">
+
+                Maine bohat try kiya kuch likhne ka.
+                Lekin mere paas ab shayad koi alfaaz nahi hain.
+                Main bas...
+                <span>I don't know</span>,
+                mujhe kya likhna chahiye.
+                Ya shayad khamoshi hi sabse behtar hai mere liye.
+
+            </div>
+
+            <button class="continue" onclick="scrollDown()">
+                Continue
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECOND PAGE -->
+
+    <section class="second-page">
+
+        <div class="second-text" id="secondText">
+            Wanna write too much but..... Not worth
+        </div>
+
+    </section>
+
+
+    <script>
+
+        function scrollDown() {
+
+            document.querySelector(".second-page").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }
+
+
+        const observer = new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.25
+            }
+
+        );
+
+
+        observer.observe(
+            document.getElementById("secondText")
+        );
+
+    </script>
+
+</body>
+</html>
